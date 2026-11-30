@@ -84,6 +84,12 @@ a {
   color: inherit;
 }
 
+/* Texto seleccionado con el color de marca. */
+::selection {
+  background: var(--accent);
+  color: #061416;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
