@@ -3,6 +3,8 @@ import { nav, profile } from '../data/profile';
 import type { Lang } from '../i18n/config';
 import { languages, langs, homePath } from '../i18n/config';
 import { useT } from '../i18n/ui';
+// Marca {RC] de la identidad (toma --accent y el color del texto).
+import mark from '../assets/brand/rc-mark-theme.svg?raw';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
@@ -11,7 +13,7 @@ const t = useT(lang);
 <header class="header" data-header>
   <div class="container header-inner">
     <a href="#top" class="brand" aria-label={`${profile.name}, ${t('a11y.backToTop')}`}>
-      <span class="brand-bracket">&lt;</span>rdcn93<span class="brand-bracket"> /&gt;</span>
+      <span class="mark" set:html={mark} />
     </a>
     <nav aria-label="Main">
       <ul>
@@ -65,8 +67,15 @@ const t = useT(lang);
     text-decoration: none;
     letter-spacing: 0.02em;
   }
-  .brand-bracket {
-    color: var(--accent);
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text);
+  }
+  .mark :global(svg) {
+    display: block;
+    height: 26px;
+    width: auto;
   }
   nav {
     margin-left: auto;
