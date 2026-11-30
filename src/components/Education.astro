@@ -1,0 +1,174 @@
+---
+import Logo from './Logo.astro';
+import { education } from '../data/experience';
+import { certifications } from '../data/certifications';
+import { year, formatMonth } from '../lib/dates';
+import type { Lang } from '../i18n/config';
+import { tr } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const featured = certifications.filter((c) => c.featured);
+const others = certifications.filter((c) => !c.featured);
+---
+
+<section class="section" id="education" aria-labelledby="education-title">
+  <div class="container">
+    <p class="eyebrow">{t('education.eyebrow')}</p>
+    <h2 class="section-title" id="education-title">{t('education.title')}</h2>
+    <ul class="grid">
+      {
+        education.map((e) => (
+          <li class="card reveal">
+            <div class="top">
+              <Logo slug={e.logo} name={e.school} size={44} />
+              <span class="years">
+                {year(e.start) === year(e.end) ? year(e.end) : `${year(e.start)} — ${year(e.end)}`}
+              </span>
+            </div>
+            <h3>{tr(e.title, lang)}</h3>
+            <p class="school">{e.school}</p>
+            {e.description && <p class="desc">{tr(e.description, lang)}</p>}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="certs-title reveal">{t('certs.title')}</h3>
+    <p class="certs-sub">{t('certs.featured')} · {formatMonth(featured[0].date, lang)}</p>
+    <ul class="badges">
+      {
+        featured.map((c) => (
+          <li class="badge reveal">
+            <span class="issuer">{c.issuer}</span>
+            <span class="badge-name">{c.name}</span>
+            {c.credentialId && <span class="cred">{t('certs.id')}: {c.credentialId}</span>}
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="courses">
+      {
+        others.map((c) => (
+          <li>
+            <span class="course-name">{c.name}</span>
+            <span class="course-meta">{c.issuer} · {year(c.date)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .card {
+    padding: 1.4rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .years {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin-top: 0.4rem;
+  }
+  .school {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .desc {
+    color: var(--faint);
+    font-size: 0.92rem;
+    margin-top: 0.75rem;
+  }
+  .certs-title {
+    font-size: 1.3rem;
+    margin-top: 3rem;
+  }
+  .certs-sub {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin: 0.3rem 0 1rem;
+  }
+  .badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .badge {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--panel);
+    border: 1px solid rgba(var(--accent-rgb), 0.35);
+    border-left: 3px solid var(--accent);
+    border-radius: 0;
+  }
+  .issuer {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .badge-name {
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .cred {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--faint);
+    margin-top: auto;
+  }
+  .courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.25rem 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+  .courses li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .course-name {
+    font-size: 0.95rem;
+  }
+  .course-meta {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+</style>

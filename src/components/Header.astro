@@ -1,0 +1,149 @@
+---
+import { nav, profile } from '../data/profile';
+import type { Lang } from '../i18n/config';
+import { languages, langs, homePath } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+
+<header class="header" data-header>
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label={`${profile.name}, ${t('a11y.backToTop')}`}>
+      <span class="brand-bracket">&lt;</span>rdcn93<span class="brand-bracket"> /&gt;</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{t(item.key)}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="lang-switch" aria-label={t('nav.language')}>
+      {
+        langs.map((l) => (
+          <li>
+            <a
+              href={homePath(l)}
+              hreflang={languages[l].htmlLang}
+              lang={languages[l].htmlLang}
+              title={languages[l].label}
+              aria-current={l === lang ? 'page' : undefined}
+            >
+              {languages[l].short}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .header.scrolled {
+    background: var(--glass-strong);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: var(--line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 1rem;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .brand-bracket {
+    color: var(--accent);
+  }
+  nav {
+    margin-left: auto;
+  }
+  ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: block;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--muted);
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+  }
+  nav a:hover,
+  nav a[aria-current='true'] {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .lang-switch {
+    gap: 0;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  .lang-switch a {
+    display: block;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-decoration: none;
+    color: var(--muted);
+    border-radius: 999px;
+  }
+  .lang-switch a:hover {
+    color: var(--text);
+  }
+  .lang-switch a[aria-current='page'] {
+    background: var(--accent);
+    color: #111;
+    font-weight: 700;
+  }
+  @media (max-width: 720px) {
+    nav {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Resalta la sección visible en la navegación.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]')].map((a) => [a.hash.slice(1), a]),
+  );
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(entry.target.id)?.setAttribute('aria-current', 'true');
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+</script>

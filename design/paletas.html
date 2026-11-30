@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Paletas de color — Portfolio rdcn93</title>
+  <!--
+    Página de referencia independiente (no forma parte del sitio Astro ni se publica).
+    Ábrela directamente en el navegador. Para añadir opciones, edita el arreglo PALETTES.
+    Para aplicar una al portfolio: cambia --accent, --bg-color y --panel en src/styles/global.css.
+  -->
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+      background: #0b0b0c;
+      color: #e8e8ea;
+      line-height: 1.5;
+    }
+    header, section { width: min(100% - 2rem, 1200px); margin-inline: auto; }
+    header { padding: 2.5rem 0 1rem; }
+    h1 { margin: 0; font-size: 1.8rem; }
+    h2 { margin: 2.5rem 0 0.25rem; font-size: 1.2rem; }
+    .lead, .sub { color: #a1a1aa; margin: 0.25rem 0 0; max-width: 60rem; }
+    .sub { font-size: 0.9rem; margin-bottom: 1rem; }
+    code { font-family: ui-monospace, 'Cascadia Code', monospace; font-size: 0.85em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+    .card { background: #161618; border: 1px solid #26262a; border-radius: 14px; padding: 10px; }
+    .card.current { border-color: #f6c21c; }
+
+    /* Mini mockup del portfolio */
+    .mock { border-radius: 10px; padding: 14px 16px; color: #f5f7fa; }
+    .mono { font-family: ui-monospace, 'Cascadia Code', monospace; }
+    .top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .switch { display: flex; gap: 2px; border: 1px solid rgba(255,255,255,.15); border-radius: 99px; padding: 2px; font-size: 11px; }
+    .switch span { padding: 0 6px; opacity: .7; }
+    .switch .on { opacity: 1; color: #111; border-radius: 99px; font-weight: 700; }
+    .hero { text-align: center; margin: 14px 0 10px; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; margin: 0 auto 8px; }
+    .name { font-size: 20px; font-weight: 800; letter-spacing: .06em; }
+    .role { font-size: 12px; margin-top: 2px; }
+    .btns { display: flex; gap: 8px; justify-content: center; margin-top: 12px; font-size: 12px; }
+    .btn { padding: 6px 12px; border-radius: 99px; font-weight: 700; }
+    .btn.ghost { border: 1px solid rgba(255,255,255,.5); font-weight: 400; }
+    .tl { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; }
+    .rail { display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .line { width: 2px; height: 46px; opacity: .5; margin-top: 4px; }
+    .job { flex: 1; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 8px 10px; }
+    .job-title { font-size: 13px; font-weight: 700; }
+    .company { font-size: 12px; font-weight: 700; }
+    .tag { font-size: 11px; border-radius: 99px; padding: 0 5px; margin-left: 4px; font-weight: 400; }
+    .chips { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+    .chip { font-size: 11px; padding: 1px 6px; border-radius: 99px; }
+    .chip.core { color: #111; }
+    .chip.more { border: 1px solid rgba(255,255,255,.15); color: rgba(245,247,250,.75); }
+
+    /* Pie de cada tarjeta */
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 4px 2px; }
+    .title { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #3f3f46; display: inline-block; }
+    .note { font-size: 12px; color: #a1a1aa; }
+    .hex { font-size: 11px; color: #71717a; }
+    .badges { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+    .badge { font-size: 11px; padding: 0 6px; border-radius: 99px; background: #26262a; color: #d4d4d8; }
+    .badge.warn { background: #3b2a12; color: #fbbf24; }
+    button {
+      font: inherit; font-size: 12px; color: #e8e8ea; background: transparent;
+      border: 1px solid #3f3f46; border-radius: 8px; padding: 5px 10px; cursor: pointer; white-space: nowrap;
+    }
+    button:hover { border-color: #a1a1aa; }
+    footer { width: min(100% - 2rem, 1200px); margin: 3rem auto 2rem; color: #71717a; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Paletas de color para el portfolio</h1>
+    <p class="lead">
+      Referencia de combinaciones con fondo oscuro, aplicadas a una versión mini del portfolio.
+      Cada tarjeta indica el contraste del acento contra el fondo (mínimo recomendado 4.5:1 para texto)
+      y el del texto oscuro sobre el acento (botones y chips).
+    </p>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    Para aplicar una paleta, copia su CSS y reemplaza las variables en <code>src/styles/global.css</code>.
+    Si el fondo es teñido, revisa también el degradado de <code>.backdrop::after</code>, que oscurece la foto de fondo.
+  </footer>
+
+  <script>
+    // grupo, nombre, acento, fondo, tarjeta, nota
+    const PALETTES = [
+      // Ronda 1: negro con distintos acentos
+      { g: 1, n: 'Amarillo (actual)', a: '#F6C21C', bg: '#0f141a', card: '#18202b', note: 'Energético, tomado de los paneles de la estación', current: true },
+      { g: 1, n: 'Naranja', a: '#FF7A1A', bg: '#0f1012', card: '#1b1c20', note: 'Cálido, creativo, muy visible' },
+      { g: 1, n: 'Verde claro', a: '#7EE081', bg: '#0c1110', card: '#161d1b', note: 'Estilo terminal, fresco y técnico' },
+      { g: 1, n: 'Azul oscuro', a: '#4C8DFF', bg: '#0a1222', card: '#132036', note: 'Fondo azul noche, corporativo y sobrio' },
+      { g: 1, n: 'Cian', a: '#22D3EE', bg: '#0b1014', card: '#151c22', note: 'Moderno, cloud, tech' },
+      { g: 1, n: 'Violeta', a: '#A78BFA', bg: '#0f0f16', card: '#1a1a24', note: 'Elegante, diferenciador' },
+      { g: 1, n: 'Coral', a: '#FF6B5B', bg: '#110f10', card: '#1d1a1b', note: 'Cercano, con personalidad' },
+
+      // Ronda 2: fondos oscuros teñidos
+      { g: 2, n: 'Esmeralda', a: '#34D399', bg: '#08130f', card: '#11211b', note: 'Fondo verde bosque, natural y sereno' },
+      { g: 2, n: 'Dorado', a: '#E8B04B', bg: '#13100c', card: '#211c15', note: 'Carbón cálido, premium y elegante' },
+      { g: 2, n: 'Turquesa petróleo', a: '#2DD4BF', bg: '#061416', card: '#0f2326', note: 'Azul petróleo, técnico y calmado' },
+      { g: 2, n: 'Lima eléctrico', a: '#C6F432', bg: '#0e100d', card: '#191c17', note: 'Grafito, atrevido y muy dev' },
+      { g: 2, n: 'Índigo lavanda', a: '#8B9CFF', bg: '#0d0c1d', card: '#18172e', note: 'Noche índigo, creativo y moderno' },
+      { g: 2, n: 'Carmesí', a: '#F43F5E', bg: '#13090b', card: '#221316', note: 'Tono vino, intenso y con carácter' },
+      { g: 2, n: 'Arena minimal', a: '#E7D8C1', bg: '#0a0a0a', card: '#171717', note: 'Negro puro, sobrio y editorial' },
+      { g: 2, n: 'Navy + naranja', a: '#FF8A3D', bg: '#0a1426', card: '#13223b', note: 'Complementarios: confianza + energía' },
+      { g: 2, n: 'Rosa neón', a: '#F472B6', bg: '#110c14', card: '#1e1622', note: 'Berenjena oscuro, llamativo' },
+
+      // Ronda 3: opciones nuevas
+      { g: 3, n: 'Cielo medianoche', a: '#38BDF8', bg: '#070d1a', card: '#111a2e', note: 'Azul profundo con celeste, limpio y profesional' },
+      { g: 3, n: 'Menta pizarra', a: '#6EE7B7', bg: '#0f1419', card: '#1a2129', note: 'Gris azulado con menta, suave y moderno' },
+      { g: 3, n: 'Ámbar café', a: '#F59E0B', bg: '#120d08', card: '#201810', note: 'Tostado y cálido, tipo café de especialidad' },
+      { g: 3, n: 'Salmón carbón', a: '#FB9A7A', bg: '#121212', card: '#1e1e1e', note: 'Neutro con un toque cálido y amable' },
+      { g: 3, n: 'Púrpura + amarillo', a: '#FACC15', bg: '#140f24', card: '#211a38', note: 'Complementarios: creativo y vibrante' },
+      { g: 3, n: 'Petróleo + coral', a: '#FF7F6B', bg: '#071a1a', card: '#10292a', note: 'Complementarios: fresco y cálido a la vez' },
+      { g: 3, n: 'Plata monocromo', a: '#CBD5E1', bg: '#0b0d10', card: '#171a1f', note: 'Casi sin color, muy corporativo' },
+      { g: 3, n: 'Magenta nocturno', a: '#E879F9', bg: '#0c0f1f', card: '#171b33', note: 'Azul noche con magenta, estilo synthwave' },
+      { g: 3, n: 'Verde Matrix', a: '#22C55E', bg: '#050805', card: '#0e150e', note: 'Negro verdoso, homenaje a la terminal' },
+      { g: 3, n: 'Terracota', a: '#E07A5F', bg: '#14100e', card: '#221b18', note: 'Tierra y arcilla, cálido y con identidad peruana' },
+    ];
+
+    const GROUPS = {
+      1: ['Negro con acento', 'Fondo casi negro y un solo color de acento.'],
+      2: ['Fondos teñidos', 'El fondo también lleva un toque del color para una paleta más coordinada.'],
+      3: ['Más opciones', 'Variantes nuevas, incluidas algunas combinaciones complementarias.'],
+    };
+
+    // Contraste WCAG entre dos colores hex.
+    function lum(hex) {
+      const c = hex.replace('#', '').match(/.{2}/g).map((x) => parseInt(x, 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
+    function ratio(a, b) {
+      const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+      return (x + 0.05) / (y + 0.05);
+    }
+
+    function card(p) {
+      const accentOnBg = ratio(p.a, p.bg);
+      const darkOnAccent = ratio('#111111', p.a);
+      const badge = (label, r) =>
+        `<span class="badge ${r < 4.5 ? 'warn' : ''}">${label} ${r.toFixed(1)}:1</span>`;
+      const css = `--accent: ${p.a};\n--accent-soft: ${p.a}24;\n--bg-color: ${p.bg};\n--panel: ${p.card};`;
+      const el = document.createElement('article');
+      el.className = 'card' + (p.current ? ' current' : '');
+      el.innerHTML = `
+        <div class="mock" style="background:${p.bg}">
+          <div class="top mono">
+            <span><span style="color:${p.a}">&lt;</span>rdcn93<span style="color:${p.a}"> /&gt;</span></span>
+            <span class="switch"><span>EN</span><span class="on" style="background:${p.a}">ES</span><span>PT</span></span>
+          </div>
+          <div class="hero">
+            <div class="avatar" style="background:${p.card}"></div>
+            <div class="name">Raul Castañeda</div>
+            <div class="role mono"><span style="color:${p.a}">&lt;/</span> Senior Software Engineer <span style="color:${p.a}">&gt;</span></div>
+            <div class="btns">
+              <span class="btn" style="background:${p.a};color:#111">Ver experiencia</span>
+              <span class="btn ghost">Contáctame</span>
+            </div>
+          </div>
+          <div class="tl">
+            <div class="rail">
+              <span class="dot" style="background:${p.a};box-shadow:0 0 0 4px ${p.a}33"></span>
+              <span class="line" style="background:${p.a}"></span>
+            </div>
+            <div class="job" style="background:${p.card}">
+              <div class="job-title">Senior Software Engineer</div>
+              <div class="company" style="color:${p.a}">Bonzzu <span class="tag mono" style="border:1px solid ${p.a}66">cliente</span></div>
+              <div class="chips mono">
+                <span class="chip core" style="background:${p.a}">.NET</span>
+                <span class="chip core" style="background:${p.a}">React</span>
+                <span class="chip more">Django</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="title">
+              <span class="sw" style="background:${p.a}"></span><span class="sw" style="background:${p.bg}"></span>
+              ${p.n}${p.current ? ' <span class="badge">en uso</span>' : ''}
+            </div>
+            <div class="note">${p.note}</div>
+            <div class="hex mono">acento ${p.a} · fondo ${p.bg} · tarjeta ${p.card}</div>
+            <div class="badges">${badge('acento/fondo', accentOnBg)}${badge('texto/acento', darkOnAccent)}</div>
+          </div>
+          <button type="button">Copiar CSS</button>
+        </div>`;
+      const btn = el.querySelector('button');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(css);
+          btn.textContent = 'Copiado';
+        } catch {
+          prompt('Copia estas variables:', css.replace(/\n/g, ' '));
+        }
+        setTimeout(() => (btn.textContent = 'Copiar CSS'), 1500);
+      });
+      return el;
+    }
+
+    const app = document.getElementById('app');
+    for (const [g, [title, sub]] of Object.entries(GROUPS)) {
+      const section = document.createElement('section');
+      const items = PALETTES.filter((p) => String(p.g) === g);
+      section.innerHTML = `<h2>${title} <span class="hex">(${items.length})</span></h2><p class="sub">${sub}</p>`;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      items.forEach((p) => grid.appendChild(card(p)));
+      section.appendChild(grid);
+      app.appendChild(section);
+    }
+  </script>
+</body>
+</html>

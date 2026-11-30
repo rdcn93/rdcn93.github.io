@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+import { profile, links } from '../data/profile';
+import type { Lang } from '../i18n/config';
+import { tr } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+
+<section class="section glass" id="contact" aria-labelledby="contact-title">
+  <div class="container contact reveal">
+    <p class="eyebrow">{t('contact.eyebrow')}</p>
+    <h2 class="section-title" id="contact-title">{t('contact.title')}</h2>
+    <p class="lead">{tr(profile.contactLead, lang)}</p>
+    <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <ul class="links">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              target={l.href.startsWith('http') ? '_blank' : undefined}
+              rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              <Icon name={l.icon} size={18} /> {l.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="philosophies">{profile.philosophies.join(' · ')}</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    © {new Date().getFullYear()} {profile.name} · {t('footer.builtWith')} <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .section-title {
+    margin-bottom: 1rem;
+  }
+  .lead {
+    color: var(--muted);
+    max-width: 34rem;
+    font-size: 1.05rem;
+  }
+  .mail {
+    display: inline-block;
+    margin-top: 1.75rem;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    transition: color 0.2s;
+  }
+  .mail:hover {
+    color: var(--accent);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .links a:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .philosophies {
+    margin-top: 3rem;
+    font-style: italic;
+    color: var(--faint);
+    font-size: 0.92rem;
+  }
+  .footer {
+    padding: 1.25rem 0;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--faint);
+    background: var(--glass-strong);
+  }
+  .footer a {
+    color: var(--muted);
+  }
+</style>
