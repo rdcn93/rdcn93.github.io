@@ -1,0 +1,212 @@
+---
+import Icon from './Icon.astro';
+import { profile, links } from '../data/profile';
+import type { Lang } from '../i18n/config';
+import { tr } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <img class="avatar" src={profile.avatar} alt={`${t('a11y.portrait')} ${profile.name}`} width="180" height="180" />
+    <h1>{profile.name}</h1>
+    <p class="role"><span>&lt;/</span> {profile.role} <span>&gt;</span></p>
+    <p class="tagline">
+      {profile.yearsOfExperience} {t('hero.tagline.before')}{' '}
+      <strong>.NET</strong>, <strong>React</strong>, <strong>TypeScript</strong> {t('hero.tagline.and')} <strong>Python</strong>.
+    </p>
+    <p class="focus"><span class="pulse" aria-hidden="true"></span>{tr(profile.focus, lang)}</p>
+    <p class="meta"><Icon name="pin" size={16} /> {tr(profile.location, lang)} · {tr(profile.remote, lang)}</p>
+
+    <ul class="links" aria-label={t('a11y.social')}>
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              aria-label={link.name}
+              title={link.name}
+            >
+              <Icon name={link.icon} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="#experience">{t('hero.cta.experience')}</a>
+      {
+        profile.cvUrl ? (
+          <a class="btn btn-ghost" href={profile.cvUrl} download>
+            <Icon name="download" size={18} /> {t('hero.cta.cv')}
+          </a>
+        ) : (
+          <a class="btn btn-ghost" href="#contact">{t('hero.cta.contact')}</a>
+        )
+      }
+    </div>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label={t('a11y.scroll')}><Icon name="arrow-down" size={20} /></a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 6rem 0 5rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.35);
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .avatar {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    object-fit: cover;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    margin-bottom: 1.75rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+  }
+  .role {
+    font-family: var(--mono);
+    font-weight: 300;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    margin-top: 0.75rem;
+  }
+  .role span {
+    color: var(--accent);
+  }
+  .tagline {
+    max-width: 38rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  .tagline strong {
+    color: var(--text);
+  }
+  .focus {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(var(--accent-rgb), 0.45);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+    }
+  }
+  .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    color: var(--faint);
+    font-size: 0.92rem;
+  }
+
+  /* Enlaces circulares con borde blanco, como el original. */
+  .links {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+  .links a {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .links a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+    transform: translateY(-3px);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #111;
+  }
+  .btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    translate: -50% 0;
+    color: var(--faint);
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(6px);
+    }
+  }
+</style>

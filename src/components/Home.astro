@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/config';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Timeline from './Timeline.astro';
+import TechCarousel from './TechCarousel.astro';
+import Skills from './Skills.astro';
+import Education from './Education.astro';
+import Contact from './Contact.astro';
+
+// Página completa del portfolio; las rutas de cada idioma solo indican el idioma.
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Base lang={lang}>
+  <Header lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <About lang={lang} />
+    <Timeline lang={lang} />
+    <TechCarousel lang={lang} />
+    <Skills lang={lang} />
+    <Education lang={lang} />
+    <Contact lang={lang} />
+  </main>
+</Base>
+
+<script>
+  // Animación de entrada al hacer scroll (mejora progresiva).
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>

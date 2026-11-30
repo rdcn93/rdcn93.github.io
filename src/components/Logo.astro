@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import { logoBackgrounds } from '../data/experience';
+
+// Busca src/assets/logos/<slug>.(svg|png|webp|jpg|jpeg). Si no hay archivo,
+// muestra un monograma con las iniciales del nombre.
+type Props = { slug?: string; name: string; size?: number };
+const { slug, name, size = 48 } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*.{svg,png,webp,jpg,jpeg}', {
+  eager: true,
+});
+const match = slug
+  ? Object.entries(files).find(([path]) => path.replace(/^.*\//, '').replace(/\.[^.]+$/, '') === slug)
+  : undefined;
+
+// Logos horizontales (wordmarks) usan una caja más ancha para seguir siendo legibles.
+const meta = match?.[1].default;
+const ratio = meta ? meta.width / meta.height : 1;
+const boxWidth = ratio > 1.8 ? Math.round(size * Math.min(ratio * 0.75, 3)) : size;
+
+// Si el nombre trae sigla entre paréntesis, p. ej. "(BCP)", se usa esa.
+const acronym = name.match(/\(([A-Z]{2,4})\)/)?.[1];
+const initials = acronym ?? name
+  .replace(/\(.*?\)/g, '')
+  .split(/[\s-]+/)
+  .filter((w) => /^[A-Za-zÀ-ÿ]/.test(w) && !['of', 'de', 'del', 'the'].includes(w.toLowerCase()))
+  .slice(0, 2)
+  .map((w) => w[0].toUpperCase())
+  .join('');
+---
+
+<span class="logo" style={`--size:${size}px;--w:${boxWidth}px;--logo-bg:${(slug && logoBackgrounds[slug]) || '#fff'}`}>
+  {
+    match ? (
+      <Image src={match[1].default} alt={`${name} logo`} width={boxWidth * 2} />
+    ) : (
+      <span class="mono" role="img" aria-label={`${name} logo`}>
+        {initials}
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--w);
+    height: var(--size);
+    border-radius: calc(var(--size) * 0.24);
+    background: var(--logo-bg);
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  img {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+  }
+  .mono {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1d2633, #2c3a4d);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: calc(var(--size) * 0.36);
+    letter-spacing: 0.02em;
+  }
+</style>

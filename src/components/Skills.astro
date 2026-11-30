@@ -1,0 +1,69 @@
+---
+import { skills } from '../data/skills';
+import type { Lang } from '../i18n/config';
+import { tr } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+
+<section class="section glass" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <p class="eyebrow">{t('skills.eyebrow')}</p>
+    <h2 class="section-title" id="skills-title">{t('skills.title')}</h2>
+    <div class="grid">
+      {
+        skills.map((group) => (
+          <article class="group reveal">
+            <h3>{tr(group.name, lang)}</h3>
+            <ul>
+              {group.core.map((s) => (
+                <li class="chip core">{s}</li>
+              ))}
+              {group.more.map((s) => (
+                <li class="chip">{s}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .group {
+    padding: 1.4rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: background 0.3s;
+  }
+  .group:hover {
+    background: var(--card-hover);
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .core {
+    color: #111;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+</style>

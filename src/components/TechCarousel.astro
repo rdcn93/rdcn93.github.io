@@ -1,0 +1,172 @@
+---
+import { tech } from '../data/tech';
+import type { Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+
+<section class="tech" aria-labelledby="tech-title">
+  <div class="container tech-head">
+    <h2 id="tech-title" class="eyebrow">{t('tech.title')}</h2>
+    <button class="toggle" type="button" aria-pressed="false" data-toggle>
+      <span class="when-playing">{t('tech.pause')}</span><span class="when-paused">{t('tech.play')}</span>
+    </button>
+  </div>
+
+  <div class="viewport" data-carousel>
+    <div class="track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="group" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {tech.map((t) => (
+              <li class="item">
+                <span class="tile">
+                  <img src={t.icon.src} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                </span>
+                <span class="name">{t.name}</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech {
+    padding-block: 3rem;
+    background: var(--glass-strong);
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .tech-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .tech-head h2 {
+    margin: 0;
+    font-weight: 400;
+  }
+  .toggle {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    cursor: pointer;
+  }
+  .toggle:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .when-paused,
+  .tech.paused .when-playing {
+    display: none;
+  }
+  .tech.paused .when-paused {
+    display: inline;
+  }
+
+  .viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: scroll 45s linear infinite;
+  }
+  .viewport:hover .track,
+  .viewport:focus-within .track,
+  .tech.paused .track {
+    animation-play-state: paused;
+  }
+  .group {
+    display: flex;
+    gap: 2.25rem;
+    padding: 0 1.125rem;
+    margin: 0;
+    list-style: none;
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    width: 88px;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: #f5f7fa;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .item:hover .tile {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(var(--accent-rgb), 0.25);
+  }
+  .tile img {
+    width: 40px;
+    height: 40px;
+  }
+  .name {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @keyframes scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Sin animación: se muestra como cuadrícula estática. */
+  @media (prefers-reduced-motion: reduce) {
+    .toggle {
+      display: none;
+    }
+    .viewport {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .track {
+      width: auto;
+      animation: none;
+      justify-content: center;
+    }
+    .group {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 1.5rem;
+    }
+    .group[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Botón de pausa (requisito WCAG 2.2.2 para contenido en movimiento).
+  document.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach((btn) => {
+    const section = btn.closest('.tech');
+    btn.addEventListener('click', () => {
+      const paused = section?.classList.toggle('paused') ?? false;
+      btn.setAttribute('aria-pressed', String(paused));
+    });
+  });
+</script>
