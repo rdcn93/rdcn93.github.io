@@ -1,19 +1,24 @@
 {
-    "name": "Raul Castañeda",
-    "short_name": "rdcn93",
-    "icons": [
-        {
-            "src": "/favicons/android-chrome-192x192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "/favicons/android-chrome-256x256.png",
-            "sizes": "256x256",
-            "type": "image/png"
-        }
-    ],
-    "theme_color": "#061416",
-    "background_color": "#061416",
-    "display": "standalone"
+  "name": "Raúl Castañeda",
+  "short_name": "rdcn93",
+  "icons": [
+    {
+      "src": "/favicons/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#061416",
+  "background_color": "#061416",
+  "display": "standalone"
 }
