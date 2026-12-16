@@ -1,0 +1,180 @@
+---
+// Modal con la vista previa del CV (imágenes de cada página) y botón de descarga.
+// Se abre con cualquier botón que tenga [data-cv-open].
+// Las imágenes se generan con: python scripts/cv-preview.py
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+import type { Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/cv/page-*.png', { eager: true });
+const pages = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, mod]) => mod.default);
+---
+
+{
+  profile.cvUrl && (
+    <dialog class="cv-modal" id="cv-modal" aria-labelledby="cv-modal-title">
+      <header class="cv-head">
+        <h2 id="cv-modal-title">
+          {t('cv.title')} · {profile.name}
+        </h2>
+        <div class="cv-actions">
+          <a class="btn btn-primary" href={profile.cvUrl} download>
+            <Icon name="download" size={16} />
+            {t('cv.download')}
+          </a>
+          <a class="btn btn-ghost" href={profile.cvUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="arrow-up-right" size={16} />
+            <span class="hide-sm">{t('cv.open')}</span>
+          </a>
+          <button class="close" type="button" data-cv-close aria-label={t('modal.close')}>
+            ✕
+          </button>
+        </div>
+      </header>
+      <div class="cv-pages">
+        {pages.map((src, i) => (
+          <Image
+            src={src}
+            alt={`${t('cv.title')} · ${t('cv.page')} ${i + 1}`}
+            width={900}
+            loading="lazy"
+            class="cv-page"
+          />
+        ))}
+      </div>
+    </dialog>
+  )
+}
+
+<style>
+  .cv-modal {
+    width: min(920px, 94vw);
+    height: min(92vh, 1100px);
+    padding: 0;
+    border: 1px solid rgba(var(--accent-rgb), 0.45);
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: 0 30px 80px var(--shadow);
+    overflow: hidden;
+  }
+  .cv-modal[open] {
+    display: flex;
+    flex-direction: column;
+    animation: pop 0.25s ease-out;
+  }
+  .cv-modal::backdrop {
+    background: rgba(3, 10, 11, 0.7);
+    backdrop-filter: blur(4px);
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+  .cv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .cv-head h2 {
+    font-size: 1.05rem;
+  }
+  .cv-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+  }
+  .close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cv-pages {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+    padding: 1.25rem;
+    background: var(--bg-color);
+  }
+  .cv-pages :global(.cv-page) {
+    width: 100%;
+    max-width: 820px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px var(--shadow);
+    background: #fff;
+  }
+  @media (max-width: 560px) {
+    .hide-sm {
+      display: none;
+    }
+    .cv-pages {
+      padding: 0.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cv-modal[open] {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const cv = document.getElementById('cv-modal') as HTMLDialogElement | null;
+  if (cv) {
+    document.querySelectorAll<HTMLElement>('[data-cv-open]').forEach((btn) =>
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        cv.showModal();
+      }),
+    );
+    cv.querySelector('[data-cv-close]')?.addEventListener('click', () => cv.close());
+    cv.addEventListener('click', (e) => {
+      if (e.target === cv) cv.close();
+    });
+  }
+</script>

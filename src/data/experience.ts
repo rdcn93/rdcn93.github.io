@@ -28,6 +28,7 @@ export type Job = {
   start: string; // YYYY-MM
   end: string; // YYYY-MM
   remote: boolean;
+  country: 'us' | 'pe'; // bandera junto a la ubicación
   location: L;
   projects: Project[];
   stack: string[];
@@ -41,6 +42,7 @@ export const experience: Job[] = [
     start: '2026-02',
     end: '2026-09',
     remote: true,
+    country: 'us',
     location: REMOTE_US,
     projects: [
       {
@@ -62,6 +64,7 @@ export const experience: Job[] = [
     start: '2022-08',
     end: '2025-09',
     remote: true,
+    country: 'us',
     location: REMOTE_US,
     projects: [
       {
@@ -92,6 +95,7 @@ export const experience: Job[] = [
     start: '2022-07',
     end: '2022-08',
     remote: false,
+    country: 'pe',
     location: LIMA,
     projects: [
       {
@@ -113,6 +117,7 @@ export const experience: Job[] = [
     start: '2020-12',
     end: '2022-03',
     remote: false,
+    country: 'pe',
     location: LIMA,
     projects: [
       {
@@ -134,6 +139,7 @@ export const experience: Job[] = [
     start: '2016-04',
     end: '2020-10',
     remote: false,
+    country: 'pe',
     location: LIMA,
     projects: [
       {
@@ -164,6 +170,7 @@ export const experience: Job[] = [
     start: '2015-07',
     end: '2016-04',
     remote: false,
+    country: 'pe',
     location: LIMA,
     projects: [
       {

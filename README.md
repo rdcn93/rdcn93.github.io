@@ -24,6 +24,20 @@ En `src/config/sections.ts` se controla qué secciones se ven, en qué orden y c
 Cambia `visible: true` / `false` para mostrar u ocultar una sección; los números ("02 · experiencia")
 y el menú se ajustan solos.
 
+## CV
+
+El PDF está en `public/Raul_Castaneda_CV.pdf`. La web muestra una vista previa con imágenes de cada página;
+si reemplazas el PDF, regenera las imágenes con:
+
+```sh
+python scripts/cv-preview.py   # requiere: pip install pypdfium2 pillow
+```
+
+## Tema
+
+El sitio tiene modo oscuro (predeterminado) y modo claro, con un botón en el menú. Los colores de cada tema
+están en las variables de `src/styles/global.css` (`:root` y `:root[data-theme='light']`).
+
 ## Idiomas
 
 El sitio está en inglés (`/`), español (`/es/`) y portugués (`/pt/`).

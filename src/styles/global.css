@@ -19,12 +19,41 @@
   --faint: rgba(245, 247, 250, 0.5);
   --accent: #2dd4bf;
   --accent-soft: rgba(var(--accent-rgb), 0.14);
+  --on-accent: #061416; /* texto sobre fondos de acento */
+  --line-strong: rgba(255, 255, 255, 0.35);
+  --hover: rgba(255, 255, 255, 0.08);
+  --shadow: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
   --font: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
   /* Tipografía de marca: sans para títulos y texto, mono solo para detalles de código. */
   --mono: 'Space Mono', ui-monospace, 'Cascadia Code', monospace;
   --display: var(--font);
   --radius: 14px;
   --max: 1080px;
+}
+
+/* Modo claro (se activa con el botón del menú; el oscuro es el predeterminado). */
+:root[data-theme='light'] {
+  --bg-color: #f3f8f7;
+  --bg-rgb: 243, 248, 247;
+  --accent: #0f766e;
+  --accent-rgb: 15, 118, 110;
+  --glass: rgba(var(--bg-rgb), 0.85);
+  --section: rgba(var(--bg-rgb), 0.75);
+  --panel: rgba(255, 255, 255, 0.94);
+  --glass-strong: rgba(var(--bg-rgb), 0.88);
+  --card: rgba(6, 20, 22, 0.04);
+  --card-hover: rgba(6, 20, 22, 0.07);
+  --line: rgba(6, 20, 22, 0.12);
+  --text: #0b1f22;
+  --muted: rgba(11, 31, 34, 0.74);
+  --faint: rgba(11, 31, 34, 0.56);
+  --accent-soft: rgba(var(--accent-rgb), 0.1);
+  --on-accent: #ffffff;
+  --line-strong: rgba(6, 20, 22, 0.28);
+  --hover: rgba(6, 20, 22, 0.06);
+  --shadow: rgba(13, 40, 45, 0.14);
+  color-scheme: light;
 }
 
 *,
@@ -75,6 +104,20 @@ body {
       0 0 / 56px 98px,
     var(--bg-color);
 }
+:root[data-theme='light'] .backdrop-hex {
+  background:
+    radial-gradient(1100px 600px at 75% -10%, rgba(var(--accent-rgb), 0.1), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(var(--accent-rgb), 0.06), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32V66' fill='none' stroke='%230F766E' stroke-opacity='.09' stroke-width='1'/%3E%3C/svg%3E")
+      0 0 / 56px 98px,
+    var(--bg-color);
+}
+/* Transición suave al cambiar de tema. */
+body,
+.card,
+.panel {
+  transition: background-color 0.3s, color 0.3s;
+}
 /* Fondo con la foto original (activar en src/config/theme.ts). */
 .backdrop-photo {
   background: var(--bg) center / cover no-repeat, var(--bg-color);
@@ -100,7 +143,7 @@ a {
 /* Texto seleccionado con el color de marca. */
 ::selection {
   background: var(--accent);
-  color: #061416;
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -116,7 +159,7 @@ a {
   z-index: 100;
   padding: 0.5rem 1rem;
   background: var(--accent);
-  color: #111;
+  color: var(--on-accent);
   font-weight: 700;
   border-radius: 8px;
 }
