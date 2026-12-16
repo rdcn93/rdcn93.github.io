@@ -1,0 +1,101 @@
+---
+import { sectionNumber } from '../config/sections';
+// Sección "Fuera de la oficina": fotos de viajes en una pila de polaroids
+// que avanza con el scroll mientras la sección queda fija en pantalla.
+import PhotoStack from './PhotoStack.astro';
+import { travels } from '../data/travels';
+import type { Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+
+<section class="section travel" id="travel" aria-labelledby="travel-title">
+  <!-- Contenedor alto: mientras se recorre, .beyond queda fijo y las fotos avanzan con el scroll. -->
+  <div class="beyond-pin" data-pin style={`--n:${travels.length}`}>
+    <div class="container beyond">
+      <div class="beyond-text">
+        <p class="eyebrow">{sectionNumber('travel')} · {t('travel.eyebrow')}</p>
+        <h2 class="section-title" id="travel-title">{t('travel.title')}</h2>
+        <p>{t('travel.text')}</p>
+        <p class="hint">{t('travel.hint')}</p>
+      </div>
+      <div>
+        <PhotoStack lang={lang} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .travel {
+    padding-block: 0;
+  }
+  /* Cada foto (menos la última) tiene ~55vh de scroll mientras la sección está fija. */
+  .beyond-pin {
+    position: relative;
+    /* Las fotos que salen no deben crear scroll horizontal (clip no rompe el sticky). */
+    overflow-x: clip;
+    height: calc(100vh + (var(--n) - 1) * 55vh);
+  }
+  .beyond {
+    position: sticky;
+    top: 64px;
+    min-height: calc(100vh - 64px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  /* Sin JS o con movimiento reducido: sin fijar, altura normal. */
+  :global(html:not(.js)) .beyond-pin,
+  .beyond-pin.pin-off {
+    height: auto;
+  }
+  :global(html:not(.js)) .beyond,
+  .beyond-pin.pin-off .beyond {
+    position: static;
+    min-height: 0;
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+  .beyond .section-title {
+    margin-bottom: 1rem;
+  }
+  .beyond-text p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 34rem;
+  }
+  .beyond-text p.hint {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--faint);
+    margin-top: 1rem;
+  }
+  @media (max-width: 820px) {
+    .beyond {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-content: center;
+    }
+    .beyond .section-title {
+      margin-bottom: 0.5rem;
+    }
+    .beyond-text p:not(.eyebrow):not(.hint) {
+      font-size: 0.95rem;
+    }
+  }
+  /* Celulares bajos: que texto y fotos quepan en pantalla mientras está fijo. */
+  @media (max-width: 820px) and (max-height: 760px) {
+    .beyond-text p.hint {
+      display: none;
+    }
+    .beyond-text p:not(.eyebrow):not(.hint) {
+      font-size: 0.88rem;
+    }
+    .beyond :global(.stack) {
+      width: min(240px, 62vw);
+    }
+  }
+</style>

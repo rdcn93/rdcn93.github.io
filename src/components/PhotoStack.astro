@@ -1,0 +1,183 @@
+---
+// Pila de polaroids rotadas que avanza con el scroll: mientras la sección está
+// fijada en pantalla, cada tramo de scroll hace salir la foto de arriba.
+// El contenedor que fija la sección es el ancestro con [data-pin] (ver About.astro).
+// Sin JS, o con movimiento reducido, se muestran las fotos en cuadrícula.
+import { Image } from 'astro:assets';
+import { travels } from '../data/travels';
+import type { Lang } from '../i18n/config';
+import { tr } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+
+// Rotación de cada carta según su posición en la pila.
+const ROT = [-4, 5, -8, 9, -2, 7];
+---
+
+<div class="stack-wrap" data-stack>
+  <ul class="stack" aria-label={t('travel.label')}>
+    {
+      travels.map((p, i) => (
+        <li class="card" style={`--r:${ROT[i % ROT.length]}deg; z-index:${travels.length - i}`} data-card>
+          <figure>
+            <Image src={p.photo} alt={tr(p.alt, lang)} width={420} height={315} fit="cover" quality={75} />
+            <figcaption>
+              <span class="place">{p.place}</span>
+              <span class="country">{tr(p.country, lang)}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+  <ol class="dots" aria-hidden="true">
+    {travels.map((_, i) => <li class={i === 0 ? 'on' : ''} data-dot />)}
+  </ol>
+</div>
+
+<style>
+  .stack-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .stack {
+    position: relative;
+    width: min(320px, 72vw);
+    aspect-ratio: 4 / 3.75;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    position: absolute;
+    inset: 0;
+    --t: 0; /* 0 = en la pila, 1 = ya salió */
+    transform: translate(calc(var(--t) * 120%), calc(var(--t) * -18%))
+      rotate(calc(var(--r) + var(--t) * 24deg));
+    opacity: calc(1 - var(--t) * 1.1);
+    will-change: transform, opacity;
+  }
+  figure {
+    margin: 0;
+    padding: 10px 10px 0;
+    background: #f5f7fa;
+    border-radius: 4px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.6rem 0.2rem 0.75rem;
+    color: #061416;
+  }
+  .place {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .country {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #0f766e;
+  }
+
+  /* Indicador de progreso: un punto por foto. */
+  .dots {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .dots li {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .dots li.on {
+    background: var(--accent);
+    transform: scale(1.25);
+  }
+
+  /* Sin JS o con movimiento reducido: cuadrícula estática de polaroids. */
+  :global(html:not(.js)) .stack,
+  .stack-wrap.static .stack {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    width: min(520px, 90vw);
+    aspect-ratio: auto;
+  }
+  :global(html:not(.js)) .card,
+  .stack-wrap.static .card {
+    position: static;
+    transform: rotate(var(--r));
+    opacity: 1;
+  }
+  :global(html:not(.js)) .dots,
+  .stack-wrap.static .dots {
+    display: none;
+  }
+</style>
+
+<script>
+  const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+  const ease = (x: number) => 1 - Math.pow(1 - x, 3); // easeOutCubic
+
+  document.querySelectorAll<HTMLElement>('[data-stack]').forEach((wrap) => {
+    const pin = wrap.closest<HTMLElement>('[data-pin]');
+    const cards = [...wrap.querySelectorAll<HTMLElement>('[data-card]')];
+    const dots = [...wrap.querySelectorAll<HTMLElement>('[data-dot]')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const setStatic = () => {
+      const isStatic = reduce.matches || !pin;
+      wrap.classList.toggle('static', isStatic);
+      pin?.classList.toggle('pin-off', isStatic);
+      return isStatic;
+    };
+
+    // Son pocas tarjetas: se actualiza directo en cada evento de scroll.
+    const update = () => {
+      if (!pin || wrap.classList.contains('static')) return;
+      const rect = pin.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const progress = total > 0 ? clamp(-rect.top / total) : 0;
+      // La última foto se queda; las demás salen una tras otra.
+      const steps = cards.length - 1;
+      const pos = progress * steps;
+      cards.forEach((card, i) => {
+        const t = i < steps ? ease(clamp(pos - i)) : 0;
+        card.style.setProperty('--t', t.toFixed(3));
+        card.setAttribute('aria-hidden', String(i !== Math.min(Math.round(pos), steps)));
+      });
+      const current = Math.min(Math.round(pos), steps);
+      dots.forEach((d, i) => d.classList.toggle('on', i === current));
+    };
+    const onScroll = update;
+
+    setStatic();
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    reduce.addEventListener('change', () => {
+      setStatic();
+      update();
+    });
+  });
+</script>

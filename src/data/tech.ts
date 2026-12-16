@@ -19,6 +19,8 @@ import azuredevops from 'devicon/icons/azuredevops/azuredevops-original.svg';
 import git from 'devicon/icons/git/git-original.svg';
 import jest from 'devicon/icons/jest/jest-plain.svg';
 import claude from 'devicon/icons/claude/claude-original.svg';
+// Databricks no está en Devicon: ícono de Simple Icons (CC0) en su color oficial.
+import databricks from '../assets/tech/databricks.svg';
 
 // El título del carrusel está en src/i18n/ui.ts (clave tech.title).
 export const tech = [
@@ -28,6 +30,7 @@ export const tech = [
   { name: 'TypeScript', icon: typescript },
   { name: 'Next.js', icon: nextjs },
   { name: 'Python', icon: python },
+  { name: 'Databricks', icon: databricks },
   { name: 'Django', icon: django },
   { name: 'Angular', icon: angular },
   { name: 'Node.js', icon: nodejs },

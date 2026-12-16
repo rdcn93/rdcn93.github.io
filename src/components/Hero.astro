@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { profile, links } from '../data/profile';
 import type { Lang } from '../i18n/config';
@@ -11,7 +12,15 @@ const t = useT(lang);
 
 <section class="hero" id="top">
   <div class="container hero-inner">
-    <img class="avatar" src={profile.avatar} alt={`${t('a11y.portrait')} ${profile.name}`} width="180" height="180" />
+    <Image
+      class="avatar"
+      src={profile.photo}
+      alt={`${t('a11y.portrait')} ${profile.name}`}
+      width={360}
+      height={360}
+      loading="eager"
+      fetchpriority="high"
+    />
     <h1>{profile.name}</h1>
     <p class="role"><span>&lt;/</span> {profile.role} <span>&gt;</span></p>
     <p class="tagline">
@@ -63,7 +72,7 @@ const t = useT(lang);
     place-items: center;
     padding: 6rem 0 5rem;
     text-align: center;
-    background: rgba(0, 0, 0, 0.35);
+    background: transparent;
   }
   .hero-inner {
     display: flex;

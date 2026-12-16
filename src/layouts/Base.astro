@@ -7,6 +7,7 @@ import '@fontsource/space-mono/700.css';
 import '@fontsource/space-mono/400-italic.css';
 import '../styles/global.css';
 import background from '../assets/background.jpg';
+import { background as backgroundStyle } from '../config/theme';
 import { profile, links } from '../data/profile';
 import type { Lang } from '../i18n/config';
 import { languages, langs, homePath, defaultLang } from '../i18n/config';
@@ -18,7 +19,12 @@ const title = t('meta.title');
 const description = t('meta.description');
 
 // Fondo original (estación de tren), optimizado a WebP.
-const bg = await getImage({ src: background, width: 2000, format: 'webp', quality: 70 });
+// Fondo: patrón de hexágonos (por defecto) o la foto original, según src/config/theme.ts.
+const usePhoto = backgroundStyle === 'photo';
+const bg = usePhoto ? await getImage({ src: background, width: 2000, format: 'webp', quality: 70 }) : null;
+// Foto de perfil para compartir en redes (og:image) y datos estructurados.
+const shareImage = await getImage({ src: profile.photo, width: 600, format: 'jpg' });
+const shareImageUrl = new URL(shareImage.src, Astro.site).toString();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const personSchema = {
@@ -27,7 +33,7 @@ const personSchema = {
   name: profile.name,
   jobTitle: profile.role,
   url: Astro.site?.toString(),
-  image: profile.avatar,
+  image: shareImageUrl,
   address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
   sameAs: links.filter((l) => l.href.startsWith('http')).map((l) => l.href),
 };
@@ -52,7 +58,7 @@ const personSchema = {
     <meta property="og:locale" content={languages[lang].ogLocale} />
     {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={languages[l].ogLocale} />)}
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={profile.avatar} />
+    <meta property="og:image" content={shareImageUrl} />
     <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
@@ -60,12 +66,12 @@ const personSchema = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
     <link rel="manifest" href="/favicons/site.webmanifest" />
-    <link rel="preload" as="image" href={bg.src} />
+    {bg && <link rel="preload" as="image" href={bg.src} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body>
-    <div class="backdrop" style={`--bg: url(${bg.src})`} aria-hidden="true"></div>
+    <div class={`backdrop ${usePhoto ? 'backdrop-photo' : 'backdrop-hex'}`} style={bg ? `--bg: url(${bg.src})` : undefined} aria-hidden="true"></div>
     <a class="skip-link" href="#main">{t('a11y.skip')}</a>
     <slot />
   </body>

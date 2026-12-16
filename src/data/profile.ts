@@ -1,6 +1,7 @@
 // Datos personales y textos generales del sitio. Edita aquí, no en los componentes.
 // Los campos con { en, es, pt } se muestran según el idioma de la página.
 import type { L } from '../i18n/config';
+import photo from '../assets/profile/raul-castaneda.jpg';
 
 export const profile = {
   name: 'Raul Castañeda',
@@ -11,11 +12,15 @@ export const profile = {
     es: 'Disponible para trabajo remoto · EE. UU. / Europa / LATAM',
     pt: 'Disponível para trabalho remoto · EUA / Europa / LATAM',
   } as L,
-  avatar:
+  // Foto de perfil actual (recortada de D:\\Personal\\Raul_Castaneda.png).
+  photo,
+  // Foto anterior (avatar de GitHub). Se conserva por si quieres volver a usarla:
+  // en Hero.astro cambia <Image src={profile.photo}> por <img src={profile.avatarPrevious}>.
+  avatarPrevious:
     'https://avatars.githubusercontent.com/u/20231894?s=400&u=1c548362ef665a8fd0e4c39eba05a92a70d50f47&v=4',
   email: 'rdcn93@hotmail.com',
   // Copia tu CV a public/ y pon la ruta (p. ej. '/Raul_Castaneda_CV.pdf') para mostrar el botón de descarga.
-  cvUrl: '' as string,
+  cvUrl: '/Raul_Castaneda_CV.pdf' as string,
   yearsOfExperience: '10+',
   // Posicionamiento híbrido: Senior Software Engineer con foco en datos (ver D:\Personal\Trabajo\Rdcn).
   focus: {
@@ -57,11 +62,4 @@ export const links: SocialLink[] = [
   { name: 'Instagram', href: 'https://instagram.com/rdcn93', icon: 'instagram' },
 ];
 
-// Las etiquetas del menú están en src/i18n/ui.ts (claves nav.*).
-export const nav = [
-  { key: 'nav.about', href: '#about' },
-  { key: 'nav.experience', href: '#experience' },
-  { key: 'nav.skills', href: '#skills' },
-  { key: 'nav.education', href: '#education' },
-  { key: 'nav.contact', href: '#contact' },
-] as const;
+// El menú y las secciones visibles se configuran en src/config/sections.ts.
