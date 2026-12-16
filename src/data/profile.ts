@@ -29,9 +29,9 @@ export const profile = {
     pt: 'Hoje focado em engenharia de dados · Python, SQL, Databricks, Azure Data Factory',
   } as L,
   summary: {
-    en: 'For 10+ years I have built enterprise and SaaS software with .NET, C#, React, TypeScript and Python for clients in the United States, Europe and Latin America. Much of that work sat close to data: ETL packages with SSIS for a bank and a government ministry, and applications handling confidential banking and financial data. Today I bring that engineering discipline (testing, CI/CD, clean code) to data pipelines with Python, SQL, Databricks and Azure.',
-    es: 'Durante más de 10 años he construido software empresarial y SaaS con .NET, C#, React, TypeScript y Python para clientes de Estados Unidos, Europa y Latinoamérica. Gran parte de ese trabajo estuvo cerca de los datos: paquetes ETL con SSIS para un banco y un ministerio, y aplicaciones que manejan información bancaria y financiera confidencial. Hoy llevo esa disciplina de ingeniería (testing, CI/CD, código limpio) a pipelines de datos con Python, SQL, Databricks y Azure.',
-    pt: 'Há mais de 10 anos construo software corporativo e SaaS com .NET, C#, React, TypeScript e Python para clientes dos Estados Unidos, Europa e América Latina. Boa parte desse trabalho esteve perto dos dados: pacotes ETL com SSIS para um banco e um ministério, e aplicações que lidam com dados bancários e financeiros confidenciais. Hoje levo essa disciplina de engenharia (testes, CI/CD, código limpo) para pipelines de dados com Python, SQL, Databricks e Azure.',
+    en: '10+ years building enterprise and SaaS software with .NET, React and Python for clients in the US, Europe and Latin America, often close to data: ETL with SSIS and confidential banking and financial data. Now I bring that engineering discipline to data pipelines with Python, SQL, Databricks and Azure.',
+    es: 'Más de 10 años construyendo software empresarial y SaaS con .NET, React y Python para clientes de EE. UU., Europa y Latinoamérica, muchas veces cerca de los datos: ETL con SSIS e información bancaria y financiera confidencial. Hoy llevo esa disciplina de ingeniería a pipelines de datos con Python, SQL, Databricks y Azure.',
+    pt: 'Mais de 10 anos construindo software corporativo e SaaS com .NET, React e Python para clientes dos EUA, Europa e América Latina, muitas vezes perto dos dados: ETL com SSIS e dados bancários e financeiros confidenciais. Hoje levo essa disciplina de engenharia para pipelines de dados com Python, SQL, Databricks e Azure.',
   } as L,
   aboutTitle: {
     en: 'From code to data.',
@@ -43,12 +43,9 @@ export const profile = {
     es: 'Disponible para roles senior de software e ingeniería de datos, preferentemente remotos. La forma más rápida de contactarme es por email o LinkedIn.',
     pt: 'Disponível para posições sênior de software e engenharia de dados, preferencialmente remotas. A forma mais rápida de falar comigo é por e-mail ou LinkedIn.',
   } as L,
-  highlights: [
-    { value: '10+', label: { en: 'years shipping software', es: 'años construyendo software', pt: 'anos entregando software' } as L },
-    { value: '6', label: { en: 'companies, US & LATAM', es: 'empresas, EE. UU. y LATAM', pt: 'empresas, EUA e LATAM' } as L },
-    { value: '4', label: { en: 'Databricks badges in 2026', es: 'insignias de Databricks en 2026', pt: 'badges da Databricks em 2026' } as L },
-    { value: '3', label: { en: 'continents of teammates', es: 'continentes de compañeros', pt: 'continentes de colegas' } as L },
-  ],
+  // Cifras de "Sobre mí" (contador animado). Las de empresas, clientes y certificaciones
+  // se calculan solas en About.astro a partir de los datos; aquí solo los años.
+  yearsValue: 10,
   // Frases del portfolio original, mantenidas como guiño (se muestran igual en todos los idiomas).
   philosophies: ['Ordem e progresso', 'Live a life you will remember', 'Ganarás más dinero, pero no más tiempo'],
 };

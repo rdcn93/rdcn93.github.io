@@ -12,6 +12,7 @@ import Education from './Education.astro';
 import Travel from './Travel.astro';
 import Contact from './Contact.astro';
 import { visibleSections } from '../config/sections';
+import CvModal from './CvModal.astro';
 
 // Componente de cada sección (el orden y la visibilidad vienen de src/config/sections.ts).
 const components = {
@@ -40,6 +41,7 @@ const { lang } = Astro.props as { lang: Lang };
       })
     }
   </main>
+  <CvModal lang={lang} />
 </Base>
 
 <script>

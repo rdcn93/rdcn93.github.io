@@ -4,6 +4,7 @@ import { navItems } from '../config/sections';
 import type { Lang } from '../i18n/config';
 import { languages, langs, homePath } from '../i18n/config';
 import { useT } from '../i18n/ui';
+import Icon from './Icon.astro';
 // Marca {RC] de la identidad (toma --accent y el color del texto).
 import mark from '../assets/brand/rc-mark-theme.svg?raw';
 
@@ -21,6 +22,18 @@ const t = useT(lang);
         {navItems.map((item) => <li><a href={item.href}>{t(item.key)}</a></li>)}
       </ul>
     </nav>
+    <button
+      class="theme-toggle"
+      type="button"
+      data-theme-toggle
+      data-label-light={t('theme.toLight')}
+      data-label-dark={t('theme.toDark')}
+      aria-label={t('theme.toLight')}
+      title={t('theme.toLight')}
+    >
+      <span class="icon-sun"><Icon name="sun" size={18} /></span>
+      <span class="icon-moon"><Icon name="moon" size={18} /></span>
+    </button>
     <ul class="lang-switch" aria-label={t('nav.language')}>
       {
         langs.map((l) => (
@@ -100,7 +113,35 @@ const t = useT(lang);
   nav a:hover,
   nav a[aria-current='true'] {
     color: var(--text);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--hover);
+  }
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  /* En oscuro se ofrece el sol (pasar a claro); en claro, la luna. */
+  .icon-moon,
+  :global(:root[data-theme='light']) .icon-sun {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .icon-moon {
+    display: grid;
+  }
+  .icon-sun {
+    display: grid;
   }
   .lang-switch {
     gap: 0;
@@ -122,12 +163,15 @@ const t = useT(lang);
   }
   .lang-switch a[aria-current='page'] {
     background: var(--accent);
-    color: #111;
+    color: var(--on-accent);
     font-weight: 700;
   }
   @media (max-width: 720px) {
     nav {
       display: none;
+    }
+    .theme-toggle {
+      margin-left: auto;
     }
   }
 </style>
@@ -154,4 +198,25 @@ const t = useT(lang);
   );
   // Se observan todas las secciones: en una que no está en el menú (p. ej. viajes) no se marca ninguna.
   document.querySelectorAll<HTMLElement>('main section[id]').forEach((el) => observer.observe(el));
+
+  // Cambio de tema claro/oscuro, guardado en el navegador.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const syncLabel = () => {
+    if (!toggle) return;
+    const light = document.documentElement.dataset.theme === 'light';
+    const label = light ? toggle.dataset.labelDark : toggle.dataset.labelLight;
+    toggle.setAttribute('aria-label', label ?? '');
+    toggle.title = label ?? '';
+  };
+  syncLabel();
+  toggle?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const light = root.dataset.theme !== 'light';
+    if (light) root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+    try {
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    } catch {}
+    syncLabel();
+  });
 </script>

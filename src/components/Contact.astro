@@ -66,9 +66,9 @@ const facts = [
         </div>
         {
           profile.cvUrl && (
-            <a class="cv-link" href={profile.cvUrl} download>
-              <Icon name="download" size={16} />
-              {t('hero.cta.cv')} <span class="cv-meta">PDF</span>
+            <a class="cv-link" href={profile.cvUrl} data-cv-open>
+              <Icon name="eye" size={16} />
+              {t('cv.view')} <span class="cv-meta">PDF</span>
             </a>
           )
         }
@@ -183,7 +183,7 @@ const facts = [
       linear-gradient(160deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.02) 55%),
       var(--panel);
     border: 1px solid rgba(var(--accent-rgb), 0.45);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 20px 50px var(--shadow);
     overflow: hidden;
   }
   .motif {
@@ -234,13 +234,13 @@ const facts = [
   }
   .btn-primary {
     background: var(--accent);
-    color: #061416;
+    color: var(--on-accent);
     border: 0;
   }
   .btn-ghost {
     background: transparent;
     color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--line-strong);
   }
   .btn-ghost:hover {
     border-color: var(--accent);

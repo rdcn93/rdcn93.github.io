@@ -18,23 +18,35 @@ const others = certifications.filter((c) => !c.featured);
   <div class="container">
     <p class="eyebrow">{sectionNumber('education')} · {t('education.eyebrow')}</p>
     <h2 class="section-title" id="education-title">{t('education.title')}</h2>
-    <ul class="grid">
+    <!-- Formación en línea de tiempo (misma estética que Experiencia). -->
+    <ol class="edu-timeline">
       {
-        education.map((e) => (
-          <li class="card reveal">
-            <div class="top">
-              <Logo slug={e.logo} name={e.school} size={44} />
-              <span class="years">
-                {year(e.start) === year(e.end) ? year(e.end) : `${year(e.start)} — ${year(e.end)}`}
-              </span>
+        education.map((e, i) => (
+          <li class="edu-item reveal" style={`--i:${i}`}>
+            <div class="when">
+              <span class="year">{year(e.end)}</span>
+              {year(e.start) !== year(e.end) && (
+                <span class="range">
+                  {year(e.start)} — {year(e.end)}
+                </span>
+              )}
             </div>
-            <h3>{tr(e.title, lang)}</h3>
-            <p class="school">{e.school}</p>
-            {e.description && <p class="desc">{tr(e.description, lang)}</p>}
+            <span class="dot" aria-hidden="true" />
+            <article class="card">
+              <Logo slug={e.logo} name={e.school} size={60} />
+              <div>
+                <h3>{tr(e.title, lang)}</h3>
+                <p class="school">{e.school}</p>
+                <p class="range-mobile">
+                  {year(e.start) === year(e.end) ? year(e.end) : `${year(e.start)} — ${year(e.end)}`}
+                </p>
+                {e.description && <p class="desc">{tr(e.description, lang)}</p>}
+              </div>
+            </article>
           </li>
         ))
       }
-    </ul>
+    </ol>
 
     <h3 class="certs-title reveal">{t('certs.title')}</h3>
     <p class="certs-sub">{t('certs.featured')} · {formatMonth(featured[0].date, lang)}</p>
@@ -63,45 +75,163 @@ const others = certifications.filter((c) => !c.featured);
 </section>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.25rem;
+  .edu-timeline {
+    --rail: 172px;
+    position: relative;
     list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
+  }
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: var(--rail);
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(var(--accent), rgba(var(--accent-rgb), 0.15));
+  }
+  .edu-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--rail) 1fr;
+    column-gap: 2.5rem;
+    padding-bottom: 1.25rem;
+    transition-delay: calc(var(--i) * 60ms);
+  }
+  .edu-item:last-child {
+    padding-bottom: 0;
+  }
+  .when {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-right: 1.5rem;
+    padding-top: 0.9rem;
+    text-align: right;
+  }
+  .year {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .range {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+  .dot {
+    position: absolute;
+    left: calc(var(--rail) - 8px);
+    top: 1.1rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+  .edu-item:first-child .dot {
+    background: var(--accent);
   }
   .card {
-    padding: 1.4rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    transition: border-color 0.3s, transform 0.3s;
   }
-  .top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-  }
-  .years {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--accent);
+  .card:hover {
+    border-color: rgba(var(--accent-rgb), 0.5);
+    transform: translateX(4px);
   }
   h3 {
     font-size: 1.1rem;
-    margin-top: 0.4rem;
+    line-height: 1.3;
   }
   .school {
-    color: var(--muted);
+    color: var(--accent);
     font-weight: 600;
     font-size: 0.95rem;
+    margin-top: 0.15rem;
+  }
+  .range-mobile {
+    display: none;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
   }
   .desc {
-    color: var(--faint);
+    color: var(--muted);
     font-size: 0.92rem;
-    margin-top: 0.75rem;
+    margin-top: 0.6rem;
+  }
+  /* Pantallas anchas: riel al centro y tarjetas alternadas, igual que Experiencia. */
+  @media (min-width: 960px) {
+    .edu-timeline::before {
+      left: 50%;
+      transform: translateX(-1px);
+    }
+    .edu-item {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 4.5rem;
+    }
+    .dot {
+      left: calc(50% - 9px);
+    }
+    .edu-item:nth-child(odd) .card {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .edu-item:nth-child(odd) .when {
+      grid-column: 2;
+      grid-row: 1;
+      align-items: flex-start;
+      text-align: left;
+      padding: 0.9rem 0 0 0;
+    }
+    .edu-item:nth-child(even) .card {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .edu-item:nth-child(even) .when {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .edu-item:nth-child(odd) .card:hover {
+      transform: translateX(-4px);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .edu-timeline {
+      --rail: 8px;
+    }
+    .edu-item {
+      grid-template-columns: 1fr;
+      padding-left: 2rem;
+    }
+    .when {
+      display: none;
+    }
+    .dot {
+      left: 0;
+    }
+    .range-mobile {
+      display: block;
+    }
+    .card {
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: none;
+    }
   }
   .certs-title {
     font-size: 1.3rem;
