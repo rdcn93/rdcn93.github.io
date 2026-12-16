@@ -1,4 +1,5 @@
 ---
+import { sectionNumber } from '../config/sections';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { experience } from '../data/experience';
@@ -13,7 +14,7 @@ const t = useT(lang);
 
 <section class="section" id="experience" aria-labelledby="experience-title">
   <div class="container">
-    <p class="eyebrow">{t('experience.eyebrow')}</p>
+    <p class="eyebrow">{sectionNumber('experience')} · {t('experience.eyebrow')}</p>
     <h2 class="section-title" id="experience-title">{t('experience.title')}</h2>
 
     <ol class="timeline">

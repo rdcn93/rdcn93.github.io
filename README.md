@@ -18,6 +18,12 @@ Todo el contenido vive en `src/data/`, no en los componentes:
 - `experience.ts` — timeline de experiencia, educación e idiomas
 - `skills.ts` — habilidades agrupadas (`core` se resalta en amarillo)
 
+## Secciones
+
+En `src/config/sections.ts` se controla qué secciones se ven, en qué orden y cuáles van en el menú.
+Cambia `visible: true` / `false` para mostrar u ocultar una sección; los números ("02 · experiencia")
+y el menú se ajustan solos.
+
 ## Idiomas
 
 El sitio está en inglés (`/`), español (`/es/`) y portugués (`/pt/`).

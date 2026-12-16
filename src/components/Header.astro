@@ -1,5 +1,6 @@
 ---
-import { nav, profile } from '../data/profile';
+import { profile } from '../data/profile';
+import { navItems } from '../config/sections';
 import type { Lang } from '../i18n/config';
 import { languages, langs, homePath } from '../i18n/config';
 import { useT } from '../i18n/ui';
@@ -17,7 +18,7 @@ const t = useT(lang);
     </a>
     <nav aria-label="Main">
       <ul>
-        {nav.map((item) => <li><a href={item.href}>{t(item.key)}</a></li>)}
+        {navItems.map((item) => <li><a href={item.href}>{t(item.key)}</a></li>)}
       </ul>
     </nav>
     <ul class="lang-switch" aria-label={t('nav.language')}>
@@ -151,8 +152,6 @@ const t = useT(lang);
     },
     { rootMargin: '-45% 0px -50% 0px' },
   );
-  links.forEach((_, id) => {
-    const el = document.getElementById(id);
-    if (el) observer.observe(el);
-  });
+  // Se observan todas las secciones: en una que no está en el menú (p. ej. viajes) no se marca ninguna.
+  document.querySelectorAll<HTMLElement>('main section[id]').forEach((el) => observer.observe(el));
 </script>

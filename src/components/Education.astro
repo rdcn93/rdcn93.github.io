@@ -1,4 +1,5 @@
 ---
+import { sectionNumber } from '../config/sections';
 import Logo from './Logo.astro';
 import { education } from '../data/experience';
 import { certifications } from '../data/certifications';
@@ -13,9 +14,9 @@ const featured = certifications.filter((c) => c.featured);
 const others = certifications.filter((c) => !c.featured);
 ---
 
-<section class="section" id="education" aria-labelledby="education-title">
+<section class="section glass" id="education" aria-labelledby="education-title">
   <div class="container">
-    <p class="eyebrow">{t('education.eyebrow')}</p>
+    <p class="eyebrow">{sectionNumber('education')} · {t('education.eyebrow')}</p>
     <h2 class="section-title" id="education-title">{t('education.title')}</h2>
     <ul class="grid">
       {

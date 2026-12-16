@@ -6,9 +6,25 @@ import Hero from './Hero.astro';
 import About from './About.astro';
 import Timeline from './Timeline.astro';
 import TechCarousel from './TechCarousel.astro';
+import Projects from './Projects.astro';
 import Skills from './Skills.astro';
 import Education from './Education.astro';
+import Travel from './Travel.astro';
 import Contact from './Contact.astro';
+import { visibleSections } from '../config/sections';
+
+// Componente de cada sección (el orden y la visibilidad vienen de src/config/sections.ts).
+const components = {
+  hero: Hero,
+  tech: TechCarousel,
+  about: About,
+  experience: Timeline,
+  projects: Projects,
+  skills: Skills,
+  education: Education,
+  travel: Travel,
+  contact: Contact,
+};
 
 // Página completa del portfolio; las rutas de cada idioma solo indican el idioma.
 const { lang } = Astro.props as { lang: Lang };
@@ -17,13 +33,12 @@ const { lang } = Astro.props as { lang: Lang };
 <Base lang={lang}>
   <Header lang={lang} />
   <main id="main">
-    <Hero lang={lang} />
-    <About lang={lang} />
-    <Timeline lang={lang} />
-    <TechCarousel lang={lang} />
-    <Skills lang={lang} />
-    <Education lang={lang} />
-    <Contact lang={lang} />
+    {
+      visibleSections.map((section) => {
+        const Section = components[section.id];
+        return <Section lang={lang} />;
+      })
+    }
   </main>
 </Base>
 

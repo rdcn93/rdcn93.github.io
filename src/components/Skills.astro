@@ -1,4 +1,6 @@
 ---
+import { sectionNumber } from '../config/sections';
+import Icon from './Icon.astro';
 import { skills } from '../data/skills';
 import type { Lang } from '../i18n/config';
 import { tr } from '../i18n/config';
@@ -8,15 +10,20 @@ const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
 ---
 
-<section class="section glass" id="skills" aria-labelledby="skills-title">
+<section class="section" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <p class="eyebrow">{t('skills.eyebrow')}</p>
+    <p class="eyebrow">{sectionNumber('skills')} · {t('skills.eyebrow')}</p>
     <h2 class="section-title" id="skills-title">{t('skills.title')}</h2>
     <div class="grid">
       {
         skills.map((group) => (
           <article class="group reveal">
-            <h3>{tr(group.name, lang)}</h3>
+            <div class="head">
+              <span class="icon" aria-hidden="true">
+                <Icon name={group.icon} size={22} />
+              </span>
+              <h3>{tr(group.name, lang)}</h3>
+            </div>
             <ul>
               {group.core.map((s) => (
                 <li class="chip core">{s}</li>
@@ -43,14 +50,36 @@ const t = useT(lang);
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    transition: background 0.3s;
+    transition: background 0.3s, border-color 0.3s;
   }
   .group:hover {
     background: var(--card-hover);
+    border-color: rgba(var(--accent-rgb), 0.4);
+  }
+  .group:hover .icon {
+    background: var(--accent);
+    color: #061416;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(var(--accent-rgb), 0.35);
+    color: var(--accent);
+    transition: background 0.3s, color 0.3s;
   }
   h3 {
     font-size: 1.05rem;
-    margin-bottom: 1rem;
   }
   ul {
     display: flex;
